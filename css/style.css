@@ -1,0 +1,277 @@
+/* Importando a fote do google fonts para o projeto */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* Reset CSS */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Trava o scroll do body quando o menu está aberto */
+body.menu-open {
+    overflow: hidden;
+}
+
+/* Configurando o Topo e Navbar */
+
+.topo{
+    width: 100%;
+    height: auto;
+    background-color: #040404;
+    padding: 32px;
+}
+
+.navbar{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Adicionado para centralizar verticalmente */
+}
+
+
+.img-logo{
+    width: 90px;
+    height: 78px;
+    
+}
+
+.nav-list{
+    width: 60%;
+    height: auto;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    list-style: none;
+}
+
+/* Esconde o botão CTA duplicado no desktop */
+.nav-item-mobile-cta {
+    display: none;
+}
+
+.nav-link, .btn-login{
+    text-decoration: none;
+    color: #FFF;
+    font-weight: 700;
+}
+
+.login-container{
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.btn-cta{
+    text-decoration: none;
+    color: #FFF;
+    font-weight: 700;
+    padding: 16px;
+    border-radius: 32px;
+    background-color: #DE8116;
+    display: inline-block; /* Adicionado para garantir o padding */
+}
+
+
+/* Configurando a Hero Section */
+
+.hero-section{
+    width: 100%;
+    height: 600px;
+    background-image: url(../assets/image/hero-coffee.png);
+    background-size: cover;
+    background-color: #DE8116;
+}
+
+.linear-container{
+    width: 100%;
+    height: 600px;
+    display: flex;
+    align-items: end; /* Alinha o conteúdo na base */
+    justify-content: center; /* Centraliza o container de texto horizontalmente */
+    padding: 32px;
+    background: linear-gradient(360deg, #000000,#000000bb,#00000050,#0000001f, #0000000a);
+}
+
+.texto-hero-container{
+    width: 60%;
+    display: flex;
+    flex-direction:column;
+    gap: 8px;
+    align-items: center;
+}
+
+.hat-hero{
+    font-weight: 700;
+    color: #FFC37E;
+}
+
+.titulo-hero{
+    font-weight: 700;
+    color: #FDF5F4;
+    text-align: center; /* Adicionado para garantir centralização */
+}
+
+
+.description-hero{
+    color: #FAE5E0;
+    text-align: center;
+}
+
+.button-hero-container{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 16px;
+}
+
+.btn-secondary{
+    text-decoration: none;
+    color: #FFF;
+    font-weight: 700;
+    padding: 16px;
+    border-radius: 32px;
+    background-color: #674E48;
+    display: inline-block; /* Adicionado para garantir o padding */
+}
+
+
+/* === NOVOS ESTILOS PARA O MENU HAMBURGER === */
+
+.hamburger-menu {
+    display: none; /* Escondido no desktop */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    cursor: pointer;
+    z-index: 1001; /* Garante que fique acima do menu */
+    position: relative; /* Para animação */
+}
+
+.hamburger-menu .bar {
+    width: 100%;
+    height: 3px;
+    background-color: #FFF;
+    border-radius: 5px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Animação do Hamburger para "X" */
+.hamburger-menu.active .bar:nth-child(1) {
+    transform: translateY(11px) rotate(45deg);
+}
+.hamburger-menu.active .bar:nth-child(2) {
+    opacity: 0;
+}
+.hamburger-menu.active .bar:nth-child(3) {
+    transform: translateY(-11px) rotate(-45deg);
+}
+
+
+/* === MEDIA QUERIES PARA RESPONSIVIDADE === */
+
+/* Usamos 900px como ponto de quebra para tablet/mobile */
+@media (max-width: 900px) {
+
+    .navbar {
+        /* Centraliza a logo e posiciona os itens */
+        justify-content: center;
+        position: relative;
+    }
+
+    /* Logo permanece centralizada */
+    .brand-container {
+        /* A logo já está centralizada pelo justify-content: center do .navbar */
+    }
+
+    /* Esconde a navegação e botões do desktop */
+    .nav-list {
+        display: flex; /* Garante que o display não seja "none" */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+
+        /* Estilo do menu "overlay" */
+        position: fixed;
+        top: 0;
+        right: -100%; /* Começa fora da tela */
+        width: 100%;
+        height: 100vh; /* Tela cheia */
+        background-color: #040404;
+        z-index: 1000;
+        transition: right 0.4s ease-in-out;
+    }
+
+    /* Classe .active (adicionada via JS) traz o menu para a tela */
+    .nav-list.active {
+        right: 0;
+    }
+
+    /* Estiliza os itens de menu para mobile */
+    .nav-item {
+        margin: 10px 0;
+    }
+    .nav-link {
+        font-size: 1.5rem; /* Aumenta o texto para mobile */
+    }
+    
+    /* Mostra o botão CTA dentro do menu mobile */
+    .nav-item-mobile-cta {
+        display: block;
+        margin-top: 20px;
+    }
+
+    /* Esconde o .login-container (Login e CTA) do desktop */
+    .login-container {
+        display: none;
+    }
+
+    /* Mostra e posiciona o ícone do hamburger */
+    .hamburger-menu {
+        display: flex;
+        position: absolute;
+        right: 32px; /* Alinha à direita, respeitando o padding do .topo */
+        top: 50%;
+        transform: translateY(-50%); /* Centraliza verticalmente */
+    }
+
+    /* Ajustes da Hero Section */
+    .hero-section {
+        /* Desloca a imagem de fundo para a esquerda */
+        background-position-x: 30%; 
+    }
+
+    .linear-container {
+        align-items: center; /* Centraliza o conteúdo no mobile */
+    }
+
+    .texto-hero-container {
+        width: 90%; /* Ocupa mais espaço na tela */
+    }
+
+    .titulo-hero {
+        font-size: 2.2rem; /* Reduz a fonte para caber na tela */
+    }
+
+    .description-hero {
+        font-size: 0.9rem;
+    }
+
+    /* Empilha os botões da Hero */
+    .button-hero-container {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-cta, .btn-secondary {
+        width: 100%; /* Faz os botões ocuparem 100% */
+        text-align: center;
+    }
+}
